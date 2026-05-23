@@ -1,0 +1,24 @@
+services:
+  backend:
+    container_name: ios-rss-feed-backend
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SQLITE_URL=${SQLITE_URL:-sqlite:////app/sql/ios-rss-feed.db}
+    volumes:
+      - sqldata:/app/sql
+
+  frontend:
+    container_name: ios-rss-feed-frontend
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_BACKEND_URL=${BACKEND_URL:-http://localhost:8000}
+
+volumes:
+  sqldata:
+    name: ios-rss-feed-sqldata
